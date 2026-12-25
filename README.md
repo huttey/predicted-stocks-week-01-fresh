@@ -68,8 +68,12 @@ Optional: `TRADE_SYMBOLS` (default `SPY,QQQ,AAPL,MSFT,NVDA,AMZN`),
 
 ## Sandbox
 
-`main.ts` (Node 22) only copies `PREDICTED.json` to `/output/PREDICTED.json`.
-The sandbox runs offline with `env_secrets: false`; no keys are committed.
+`main.ts` (Node 22) is the authored entrypoint: it imports the live bot's
+risk stack from `node/bot.mjs` (NYSE anchor, profit-lock, trailing give-back,
+exposure scale, two-way trim, stop + re-entry guard, session guard), validates
+the `PREDICTED.json` bind receipt, runs a deterministic self-check, then copies
+`PREDICTED.json` byte-for-byte to `/output/PREDICTED.json`. The sandbox runs
+offline with `env_secrets: false`; no keys are committed.
 
 ## License
 
